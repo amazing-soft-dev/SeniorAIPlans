@@ -1,5 +1,8 @@
 import { z } from 'zod';
 import { subscriptionStates } from '../../content/pricing.ts';
+import { BEST_TIMES } from './call-times.ts';
+
+export { BEST_TIMES };
 
 /**
  * Form schemas shared by the browser (inline errors) and the API routes (the real check).
@@ -26,7 +29,6 @@ export const phoneField = z
 
 export const emailField = z.string().trim().toLowerCase().pipe(z.email('Please enter an email address like name@example.com.'));
 
-export const BEST_TIMES = ['morning', 'afternoon', 'evening', 'anytime'] as const;
 export const bestTimeField = z.enum(BEST_TIMES, { error: 'Please choose the best time to call.' });
 
 /**
@@ -50,8 +52,6 @@ export const contactSchema = z.object({
   page: pageField,
   website: honeypotField,
 });
-
-export const callbackSchema = contactSchema;
 
 export const guideEmailSchema = z.object({
   name: nameField,

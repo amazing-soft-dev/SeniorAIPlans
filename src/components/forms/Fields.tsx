@@ -1,4 +1,5 @@
 import { type ComponentProps, type ReactNode, useId } from 'react';
+import { BEST_TIME_LABELS, BEST_TIMES } from '@/lib/forms/call-times';
 
 /**
  * Accessible form fields: a visible label, an optional hint and an error message, all
@@ -81,10 +82,4 @@ export function Honeypot() {
   );
 }
 
-export const BEST_TIME_OPTIONS = [
-  { value: '', label: 'Choose a time' },
-  { value: 'morning', label: 'Morning (8 a.m. to noon)' },
-  { value: 'afternoon', label: 'Afternoon (noon to 4 p.m.)' },
-  { value: 'evening', label: 'Evening (4 to 6 p.m.)' },
-  { value: 'anytime', label: 'Any time' },
-] as const;
+export const BEST_TIME_OPTIONS = [{ value: '', label: 'Choose a time' }, ...BEST_TIMES.map((value) => ({ value, label: BEST_TIME_LABELS[value] }))];

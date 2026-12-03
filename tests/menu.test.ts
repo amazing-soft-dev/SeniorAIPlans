@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { describe, it } from 'node:test';
-import { availableMenu, footerGroups, legalLinks, menu, plannedRoutes } from '../src/content/menu.ts';
+import { availableMenu, footerGroups, legalLinks, menu } from '../src/content/menu.ts';
 import { listStaticRoutes } from '../src/lib/routes.ts';
 
 const routes = new Set(listStaticRoutes());
@@ -23,10 +23,9 @@ describe('menu', () => {
     );
   });
 
-  it('links only to pages that exist or are planned', () => {
-    const planned = new Set(plannedRoutes);
+  it('links only to pages that exist', () => {
     for (const link of allLinks) {
-      assert.ok(routes.has(path(link.href)) || planned.has(path(link.href)), `${link.label} → ${link.href} is neither a page nor planned`);
+      assert.ok(routes.has(path(link.href)), `${link.label} → ${link.href} is not a page`);
     }
   });
 
