@@ -1,5 +1,6 @@
 import { sendLead } from '@/lib/email';
 import { consentContext, consentRecord } from '@/lib/forms/consent';
+import { BEST_TIME_LABELS } from '@/lib/forms/call-times';
 import { planIntakeSchema } from '@/lib/forms/schemas';
 import { failed, ok, readForm } from '@/lib/forms/server';
 
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
     Name: d.name,
     Phone: d.phone,
     'ZIP code': d.zip,
-    'Best time to call': d.bestTime,
+    'Best time to call': BEST_TIME_LABELS[d.bestTime],
     Medicines: list(d.drugs.map((x) => [x.name, x.dose, x.frequency].filter(Boolean).join(', '))),
     Doctors: list(d.doctors.map((x) => [x.name, x.specialty, x.city].filter(Boolean).join(', '))),
     'Consent to contact': consentRecord(d.consent),
