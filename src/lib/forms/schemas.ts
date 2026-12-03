@@ -51,8 +51,6 @@ export const contactSchema = z.object({
   website: honeypotField,
 });
 
-export const callbackSchema = contactSchema;
-
 export const guideEmailSchema = z.object({
   name: nameField,
   email: emailField,
