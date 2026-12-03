@@ -1,7 +1,7 @@
+import { formatUSD } from '../../lib/medicare/irmaa.ts';
 import { medicareFigures } from '../medicare-figures.ts';
 
 const f = medicareFigures;
-const usd = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: n % 1 ? 2 : 0 });
 
 /** Medicare 101 copy. Dollar figures come from medicare-figures.ts (official, by plan year). */
 export const medicare101 = {
@@ -20,14 +20,14 @@ export const medicare101 = {
         letter: 'A',
         name: 'Hospital insurance',
         covers: ['Inpatient hospital stays', 'Care in a skilled nursing facility after a hospital stay', 'Hospice care', 'Some home health care'],
-        cost: `Most people pay no monthly premium, because they or their spouse paid Medicare taxes for at least 10 years. There is a deductible for each hospital stay period (${usd(f.partA.inpatientDeductible)} in ${f.planYear}).`,
+        cost: `Most people pay no monthly premium, because they or their spouse paid Medicare taxes for at least 10 years. There is a deductible for each hospital stay period (${formatUSD(f.partA.inpatientDeductible)} in ${f.planYear}).`,
       },
       {
         id: 'part-b',
         letter: 'B',
         name: 'Medical insurance',
         covers: ['Doctor visits and outpatient care', 'Preventive care and screenings', 'Lab tests and X-rays', 'Medical equipment like walkers and oxygen'],
-        cost: `The standard premium is ${usd(f.partB.standardMonthly)} a month in ${f.planYear}, with a ${usd(f.partB.annualDeductible)} yearly deductible. After that you usually pay 20% of the cost, with no yearly limit unless you add other coverage.`,
+        cost: `The standard premium is ${formatUSD(f.partB.standardMonthly)} a month in ${f.planYear}, with a ${formatUSD(f.partB.annualDeductible)} yearly deductible. After that you usually pay 20% of the cost, with no yearly limit unless you add other coverage.`,
       },
       {
         id: 'part-c',
@@ -41,7 +41,7 @@ export const medicare101 = {
         letter: 'D',
         name: 'Prescription drug coverage',
         covers: ['Prescription medicines on the plan’s list (formulary)', 'Available as a stand-alone plan or inside a Medicare Advantage plan'],
-        cost: `Premiums and copays vary by plan. There is a yearly cap on what you pay out of pocket for covered drugs: ${usd(f.partD.outOfPocketCap)} in ${f.planYear}.`,
+        cost: `Premiums and copays vary by plan. There is a yearly cap on what you pay out of pocket for covered drugs: ${formatUSD(f.partD.outOfPocketCap)} in ${f.planYear}.`,
       },
     ],
   },
@@ -101,7 +101,7 @@ export const medicare101 = {
       { title: 'Each plan has its own drug list', text: 'A formulary is the list of drugs a plan covers, sorted into price tiers. Check that your medicines are on the list, and at what tier, before you join.' },
       { title: 'Creditable coverage protects you', text: 'If your job or union drug coverage is “creditable” (at least as good as Part D), you can wait to join Part D without a penalty. Keep the yearly letter that says so.' },
       { title: 'The 63-day rule', text: 'If you go 63 days in a row or more without Part D or other creditable coverage, a late penalty is added for each month you went without, usually for as long as you have Part D.' },
-      { title: 'There is a yearly cap', text: `What you pay out of pocket for covered drugs in a year is capped at ${usd(f.partD.outOfPocketCap)} in ${f.planYear}. After you reach it, you pay nothing more for covered drugs that year.` },
+      { title: 'There is a yearly cap', text: `What you pay out of pocket for covered drugs in a year is capped at ${formatUSD(f.partD.outOfPocketCap)} in ${f.planYear}. After you reach it, you pay nothing more for covered drugs that year.` },
       { title: 'Check every fall', text: 'Plans change their drug lists, pharmacies and prices each year. Compare during Annual Enrollment.' },
     ],
   },

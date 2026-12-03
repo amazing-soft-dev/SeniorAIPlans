@@ -4,9 +4,8 @@
  * Medicare) so the subscription and the add-on products never look like Medicare plans.
  * Every item also has its own landing page.
  *
- * Pages land one at a time, so the header, menu and footer show only links whose page
- * exists (`availableMenu`, filtered at build time with listStaticRoutes). A test checks
- * every link here is either a page or planned in `plannedRoutes`.
+ * The header, menu and footer show only links whose page exists (`availableMenu`,
+ * filtered at build time with listStaticRoutes). A test checks every link here is a page.
  */
 
 export type NavItem = { label: string; href: string };
@@ -122,26 +121,6 @@ export const legalLinks: NavItem[] = [
   { label: 'Privacy & Consent', href: '/legal/privacy' },
   { label: 'Terms of Use', href: '/legal/terms' },
   { label: 'Accessibility', href: '/legal/accessibility' },
-];
-
-/** Pages the plan adds in later issues; the menu test accepts these before they exist. */
-export const plannedRoutes = [
-  '/services',
-  '/plan-match',
-  '/plans-pricing',
-  '/family-dashboard',
-  '/medigap',
-  '/medicare-advantage',
-  '/part-d',
-  '/annual-review',
-  '/beyond-medicare',
-  '/beyond-medicare/final-expense',
-  '/beyond-medicare/hospital-indemnity',
-  '/beyond-medicare/dental-vision-hearing',
-  '/blog',
-  '/legal/ai-health-data',
-  '/legal/subscription-terms',
-  '/legal/product-disclosures',
 ];
 
 const path = (href: string) => href.split('#')[0] || '/';
